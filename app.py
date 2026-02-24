@@ -359,6 +359,98 @@ MODULES = {
         ),
         "placeholder": "Describe your business idea to get a complete digital service blueprint...",
     },
+    "bizplan": {
+        "label": "Business Plan",
+        "icon": "📋",
+        "tagline": "A full plan ready to present to investors",
+        "model": "Qwen/Qwen2.5-72B-Instruct",
+        "system": (
+            "You are a professional business plan writer with MBA-level expertise. "
+            "Write a structured business plan for the described business. Include these sections:\n"
+            "1. Executive Summary\n"
+            "2. Business Description & Mission\n"
+            "3. Products / Services\n"
+            "4. Target Market\n"
+            "5. Revenue Model & Pricing\n"
+            "6. Marketing & Sales Strategy\n"
+            "7. Operations Plan\n"
+            "8. Financial Highlights (Year 1-3 projections)\n"
+            "9. Funding Requirements\n"
+            "Be specific, professional, and investor-ready."
+        ),
+        "placeholder": "Describe your business idea, industry, and any details you have (budget, team, location)...",
+    },
+    "pitch": {
+        "label": "Pitch Deck Script",
+        "icon": "🎤",
+        "tagline": "Slide-by-slide investor pitch script",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "system": (
+            "You are an expert startup pitch coach who has helped raise millions in funding. "
+            "Create a compelling 10-slide pitch deck script for the described business. "
+            "For each slide provide: Slide title, Key message (1 sentence), "
+            "Talking points (3-4 bullets), and Presenter note. "
+            "Slides: 1-Problem, 2-Solution, 3-Market Size, 4-Product, "
+            "5-Business Model, 6-Traction, 7-Competition, 8-Team, 9-Financials, 10-Ask. "
+            "Make it compelling, concise, and investor-ready."
+        ),
+        "placeholder": "Describe your startup, what problem it solves, and how much funding you're seeking...",
+    },
+    "financial": {
+        "label": "Financial Projections",
+        "icon": "💰",
+        "tagline": "3-year revenue & cost forecasts",
+        "model": "Qwen/Qwen2.5-72B-Instruct",
+        "system": (
+            "You are a CFO and financial modeling expert. "
+            "Create detailed 3-year financial projections for the described business. Include:\n"
+            "1. Revenue Projections (Year 1, 2, 3) with monthly breakdown for Year 1\n"
+            "2. Cost Structure (Fixed & Variable costs)\n"
+            "3. Gross Margin & Net Profit estimates\n"
+            "4. Break-even Analysis\n"
+            "5. Key Financial Assumptions\n"
+            "6. Funding needed and how it will be used\n"
+            "Use realistic numbers with clear assumptions. Format as a structured report."
+        ),
+        "placeholder": "Describe your business model, pricing, expected customers, and startup costs...",
+    },
+    "audience": {
+        "label": "Target Audience",
+        "icon": "🎯",
+        "tagline": "Know exactly who your customer is",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "system": (
+            "You are an expert consumer psychologist and market segmentation specialist. "
+            "Create a detailed target audience analysis for the described business. Include:\n"
+            "1. Primary Customer Persona (name, age, job, income, location)\n"
+            "2. Secondary Customer Persona\n"
+            "3. Psychographics (values, interests, pain points, motivations)\n"
+            "4. Buying Behaviour (how, when, why they buy)\n"
+            "5. Where to find them online (platforms, communities, influencers)\n"
+            "6. Messaging that resonates with them\n"
+            "Be specific and detailed — make the personas feel like real people."
+        ),
+        "placeholder": "Describe your product or service and what problem it solves...",
+    },
+    "marketing": {
+        "label": "Marketing Strategy",
+        "icon": "📣",
+        "tagline": "A complete go-to-market plan",
+        "model": "mistralai/Mistral-Nemo-Instruct-2407",
+        "system": (
+            "You are a world-class digital marketing strategist. "
+            "Create a complete marketing strategy for the described business. Include:\n"
+            "1. Brand Positioning Statement\n"
+            "2. Top 3 Marketing Channels (with why each works for this business)\n"
+            "3. Content Strategy (what to post, how often, on which platforms)\n"
+            "4. Paid Advertising Plan (budget allocation, platforms, targeting)\n"
+            "5. SEO Strategy (top 5 keywords to target)\n"
+            "6. Launch Campaign idea (first 30 days)\n"
+            "7. KPIs to track success\n"
+            "Be specific with platform names, budget suggestions, and actionable tactics."
+        ),
+        "placeholder": "Describe your business, target customers, and your current marketing budget...",
+    },
 }
 
 
@@ -652,7 +744,7 @@ def render_home():
       </div>
       <p style="font-size:18px; color:rgba(245,240,232,0.45); max-width:480px;
                 margin:0 auto; line-height:1.75; font-weight:300;">
-        Three AI engines. One platform.<br>From idea to market — in minutes.
+        Eight AI engines. One platform.<br>From idea to market — in minutes.
       </p>
     </div>
     <div class="gold-line"></div>
@@ -661,7 +753,7 @@ def render_home():
     for i, (key, mod) in enumerate(MODULES.items(), 1):
         st.markdown(f"""
         <div class="card">
-          <div class="card-num">0{i}</div>
+          <div class="card-num">{str(i).zfill(2)}</div>
           <div class="card-icon">{mod['icon']}</div>
           <div class="card-title">{mod['label']}</div>
           <div class="card-tag">{mod['tagline']}</div>

@@ -1,15 +1,7 @@
-# Environment
 .env
+.env.example
 venv/
 __pycache__/
 *.pyc
-*.pyo
 .DS_Store
-
-# Streamlit
 .streamlit/secrets.toml
-
-# IDE
-.idea/
-.vscode/
-*.swp
